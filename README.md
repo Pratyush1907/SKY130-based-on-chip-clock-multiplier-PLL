@@ -1,13 +1,16 @@
 # SKY130-based-on-chip-clock-multiplier-PLL
 Creation of a phase locked loop from RTL till GDSII
 
-WEEK1
-Phase locked loop
+**WEEK1**
+**Phase locked loop**
 A Phase-Locked Loop (PLL) is an electronic feedback control system that automatically synchronizes the phase and frequency of an output signal with a reference signal. It continuously compares the phase of a reference clock with that of a feedback signal and adjusts an oscillator until both signals are aligned, achieving a state known as lock. A typical PLL consists of key components such as a phase detector, charge pump, loop filter, voltage-controlled oscillator (VCO), and frequency divider, which work together to ensure accurate synchronization. PLLs are widely used in communication systems, clock generation, frequency synthesis, data recovery, and wireless applications due to their ability to generate stable and precise frequencies.
+
+<img width="940" height="471" alt="image" src="https://github.com/user-attachments/assets/407efc49-eb12-43f7-bbfc-d9f448c7b4e6" />
+
 
  
 
-Component	Function
+**Component	Function**
 Phase Detector / PFD	Compares phases of reference and feedback
 Charge Pump	Converts UP/DOWN signals into current
 Loop Filter	Smooths error signal and sets dynamics
@@ -70,6 +73,9 @@ N=f_desired/f_ref
 
 Structure of the given repository
 
+<img width="760" height="876" alt="image" src="https://github.com/user-attachments/assets/3d68f66e-306f-4b33-ab28-a08291f281d0" />
+
+
  
 	The repo consists of a readme file and a block diagram which covers the overall theory of the130nm clock multiplier PLL and how they go about implementing it using open source EDA tools.
 	The lef files ( Library exchange format ) are used by physical design tools (placement and routing). It tells the tool:
@@ -81,7 +87,7 @@ Structure of the given repository
 	The Pre Layout files consist of schematics and pre layout simulations and verifications
 	The Post Layout files consist of  physical layout files for each of the various components of the PLL as well as the all in all integrated PLL circuit layout.
 
-	SPICE or Simulation Program with Integrated Circuit Emphasis files
+**SPICE or Simulation Program with Integrated Circuit Emphasis files**
 
 SPICE is effectively the "physics engine" of chip design: it numerically solves the transistor equations and predicts how the circuit will behave before silicon is manufactured.
 
@@ -110,7 +116,7 @@ The project uses entirely open-source EDA tools:
 
 
 
-Simulation Methodology
+**Simulation Methodology**
 	Simulation begins by loading the process models from the PDK. This tells ngspice the various parameters of different components like transistor vth , mobility , leakage etc.
 	Each block of the PLL is first simulated independently.
 	After each block is simulated and works fine we simulate the whole PLL and test for stability , lock time and jitter.
@@ -136,7 +142,7 @@ Monte Carlo simulations vary transistor parameters randomly to estimate:
 	Sensitivity to mismatch
 
 
-Overall Inputs
+**Overall Inputs**
 	Reference Clock (f_ref) 
 	Example: 10 MHz 
 	This is the clock you want to multiply. 
@@ -160,7 +166,7 @@ Hence its not an input in this case.
 
 
 
-Overall Outputs
+**Overall Outputs**
 
 
 	Output Clock (f_out)
@@ -194,18 +200,6 @@ f_out/8=f_ref
 
 
 
-Possible failure and its possible fixes
+**Possible failure and its possible fixes**
 
-Block	Possible Failure	Fix
-Environment Setup	PDK not found, tool not installed	Set PDK_ROOT correctly, install xschem/ngspice/Magic
-Schematic (xschem)	Floating nodes, wrong connections	Verify net connections, tie bulk terminals properly
-PFD	Incorrect UP/DOWN pulses, dead zone	Check reset path and clock inputs
-Charge Pump	Current mismatch, leakage	Match transistor sizes and improve layout symmetry
-Loop Filter	Excessive ripple or slow locking	Adjust R and C values to tune bandwidth
-VCO	No oscillation or wrong frequency range	Modify transistor W/L, bias current, or load capacitance
-Divider (/8)	Incorrect division ratio	Verify flip-flop connections and timing
-Full PLL	PLL does not lock or oscillates	Ensure VCO range covers target frequency and redesign loop filter
-Layout (Magic)	DRC violations	Fix spacing, width, and enclosure errors
-LVS	Layout does not match schematic	Correct net names, pin mapping, and device sizes
-Parasitic Extraction	Excessive parasitics degrade performance	Shorten routes, widen wires, shield sensitive nets
-Post-Layout Simulation	Frequency shift, increased lock time	Re-tune loop filter, resize devices, optimize layout
+<img width="512" height="602" alt="image" src="https://github.com/user-attachments/assets/d91fb587-ec4d-48e9-8bb0-d2e14f73fa78" />
