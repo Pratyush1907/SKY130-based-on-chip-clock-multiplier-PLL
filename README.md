@@ -1,8 +1,10 @@
 # SKY130 based on chip clock multiplier PLL
 Creation of a phase locked loop from RTL till GDSII
 
-**WEEK1**
+## WEEK1
 **Phase locked loop**
+
+
 A Phase-Locked Loop (PLL) is an electronic feedback control system that automatically synchronizes the phase and frequency of an output signal with a reference signal. It continuously compares the phase of a reference clock with that of a feedback signal and adjusts an oscillator until both signals are aligned, achieving a state known as lock. A typical PLL consists of key components such as a phase detector, charge pump, loop filter, voltage-controlled oscillator (VCO), and frequency divider, which work together to ensure accurate synchronization. PLLs are widely used in communication systems, clock generation, frequency synthesis, data recovery, and wireless applications due to their ability to generate stable and precise frequencies.
 
 <img width="940" height="471" alt="image" src="https://github.com/user-attachments/assets/407efc49-eb12-43f7-bbfc-d9f448c7b4e6" />
@@ -207,6 +209,8 @@ f_out/8=f_ref
 ## Week2
 
 **PFD (Phase Frequency Detector)**
+
+
 Compares reference clock and feedback clock and generates up or down signals
 3 main cases are present
  
@@ -587,7 +591,7 @@ Plotting all three together we get
 <img width="498" height="129" alt="image" src="https://github.com/user-attachments/assets/10d85e23-f18e-4472-a339-879eac147e4e" />
 
  
-Frequency Divider (/N)
+**Frequency Divider (/N)**
 
 circuit used to reduce the frequency of an input clock by a fixed integer value, N. In the Phase-Locked Loop (PLL), the divider is placed in the feedback path to divide the high-frequency output of the Voltage-Controlled Oscillator (VCO) before it is compared with the reference clock by the Phase Frequency Detector (PFD). This allows the PLL to generate output frequencies that are integer multiples of the reference frequency while maintaining phase lock.
 fVCO=N×fREF
