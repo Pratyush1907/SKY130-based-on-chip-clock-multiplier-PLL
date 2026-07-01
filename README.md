@@ -390,7 +390,7 @@ Disadvantages:
 	Large area 
 	Harder to design 
 Used in RF PLLs.
-________________________________________
+
 Ring Oscillator
 Uses:
 Odd number of inverters
@@ -446,7 +446,7 @@ Delay increases:
 t_p↑
 
 Frequency decreases.
-________________________________________
+
 High Vctrl
 More current:
 Charging fast
